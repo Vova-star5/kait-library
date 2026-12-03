@@ -28,7 +28,8 @@ $env = load_env(__DIR__ . '/../.env');
 
 define('APP_NAME', $env['APP_NAME'] ?? 'Библиотека КАИТ');
 define('APP_URL', $env['APP_URL'] ?? 'http://localhost/kait-library/public');
-define('APP_DEBUG', ($env['APP_DEBUG'] ?? 'true') === 'true');
+// Отладка включается только явно (APP_DEBUG=true в .env): без настройки ошибки пользователю не показываются.
+define('APP_DEBUG', ($env['APP_DEBUG'] ?? 'false') === 'true');
 
 define('DB_DRIVER', $env['DB_DRIVER'] ?? 'mysql');
 define('DB_HOST', $env['DB_HOST'] ?? 'localhost');
