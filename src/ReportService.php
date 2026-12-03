@@ -23,7 +23,7 @@ class ReportService
                     $daysLate = floor((strtotime(date('Y-m-d')) - strtotime($loan['due_at'])) / 86400);
                     $fine = 0;
                     if ($user['category'] == 'student') {
-                        $fine = $daysLate * 15;
+                        $fine = $daysLate * FINE_PER_DAY;
                     }
                     $totalFine += $fine;
                     $overdueBooks[] = [
