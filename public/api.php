@@ -138,5 +138,7 @@ try {
             json_error('Неизвестное действие', 404);
     }
 } catch (Exception $ex) {
-    json_error($ex->getMessage(), 500);
+    // Подробности (текст драйвера БД, пути) — только в журнал ошибок PHP, пользователю — понятное сообщение
+    error_log('api.php action=' . $action . ': ' . $ex);
+    json_error(PUBLIC_ERROR_MESSAGE, 500);
 }

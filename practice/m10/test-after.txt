@@ -1,0 +1,14 @@
+PASS R1 срок вчера (2026-12-02) — row-late есть, ожидалось есть
+PASS R1 срок сегодня (2026-12-03) — row-late нет, ожидалось нет
+PASS R1 срок завтра (2026-12-04) — row-late нет, ожидалось нет
+PASS R2 ivanov@student.kait20.ru INV-0001 — просрочка 628 дн., штраф 6280, ожидалось 6280 (ставка 10)
+PASS R2 ivanov@student.kait20.ru INV-0012 — просрочка 619 дн., штраф 6190, ожидалось 6190 (ставка 10)
+PASS R3 ivanov@student.kait20.ru — итого 12470, сумма строк 12470
+PASS R2 kuznetsov@kait20.ru INV-0007 — просрочка 608 дн., штраф 0, ожидалось 0 (ставка 10)
+PASS R2 kuznetsov@kait20.ru INV-0008 — просрочка 3 дн., штраф 0, ожидалось 0 (ставка 10)
+PASS R3 kuznetsov@kait20.ru — итого 0, сумма строк 0
+PASS R2 smirnova@student.kait20.ru INV-0004 — просрочка 626 дн., штраф 6260, ожидалось 6260 (ставка 10)
+PASS R2 smirnova@student.kait20.ru INV-0005 — просрочка 1 дн., штраф 10, ожидалось 10 (ставка 10)
+PASS R2 smirnova@student.kait20.ru INV-0009 — просрочка 10 дн., штраф 100, ожидалось 100 (ставка 10)
+PASS R3 smirnova@student.kait20.ru — итого 6370, сумма строк 6370
+ИТОГ: все проверки прошли (дата 2026-12-03)

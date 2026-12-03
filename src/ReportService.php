@@ -7,41 +7,41 @@ class ReportService
      */
     public static function debtors()
     {
+        // Один запрос вместо запроса выдач на каждого читателя и двух запросов на каждую просроченную книгу.
+        // Порядок как раньше: читатели по ФИО, книги читателя — по порядку выдач.
+        $today = date('Y-m-d');
+        $rows = Database::fetchAll(
+            "SELECT u.*, l.due_at AS loan_due_at, c.inventory_number AS loan_inventory_number, b.title AS loan_title
+             FROM users u
+             JOIN loans l ON l.user_id = u.id AND l.returned_at IS NULL AND l.due_at < ?
+             JOIN copies c ON c.id = l.copy_id
+             JOIN books b ON b.id = c.book_id
+             WHERE u.role = 'reader'
+             ORDER BY u.full_name, u.id, l.id",
+            [$today]
+        );
         $result = [];
-        $users = Database::fetchAll("SELECT * FROM users WHERE role = 'reader' ORDER BY full_name");
-        foreach ($users as $user) {
-            $loans = Database::fetchAll(
-                'SELECT * FROM loans WHERE user_id = ? AND returned_at IS NULL',
-                [$user['id']]
-            );
-            $overdueBooks = [];
-            $totalFine = 0;
-            foreach ($loans as $loan) {
-                if (strtotime($loan['due_at']) < strtotime(date('Y-m-d'))) {
-                    $copy = Database::fetchOne('SELECT * FROM copies WHERE id = ?', [$loan['copy_id']]);
-                    $book = Database::fetchOne('SELECT * FROM books WHERE id = ?', [$copy['book_id']]);
-                    $daysLate = floor((strtotime(date('Y-m-d')) - strtotime($loan['due_at'])) / 86400);
-                    $fine = 0;
-                    if ($user['category'] == 'student') {
-                        $fine = $daysLate * 15;
-                    }
-                    $totalFine += $fine;
-                    $overdueBooks[] = [
-                        'title' => $book['title'],
-                        'inventory_number' => $copy['inventory_number'],
-                        'due_at' => $loan['due_at'],
-                        'days_late' => $daysLate,
-                        'fine' => $fine,
-                    ];
-                }
+        $current = null;
+        foreach ($rows as $row) {
+            if ($current === null || $result[$current]['user']['id'] != $row['id']) {
+                $user = $row;
+                unset($user['loan_due_at'], $user['loan_inventory_number'], $user['loan_title']);
+                $result[] = ['user' => $user, 'books' => [], 'total_fine' => 0];
+                $current = count($result) - 1;
             }
-            if (count($overdueBooks) > 0) {
-                $result[] = [
-                    'user' => $user,
-                    'books' => $overdueBooks,
-                    'total_fine' => $totalFine,
-                ];
+            $daysLate = floor((strtotime($today) - strtotime($row['loan_due_at'])) / 86400);
+            $fine = 0;
+            if ($row['category'] == 'student') {
+                $fine = $daysLate * FINE_PER_DAY;
             }
+            $result[$current]['total_fine'] += $fine;
+            $result[$current]['books'][] = [
+                'title' => $row['loan_title'],
+                'inventory_number' => $row['loan_inventory_number'],
+                'due_at' => $row['loan_due_at'],
+                'days_late' => $daysLate,
+                'fine' => $fine,
+            ];
         }
         return $result;
     }
