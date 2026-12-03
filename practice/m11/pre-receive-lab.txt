@@ -1,0 +1,26 @@
+$ git init -b main "$lab/work" …
+$ git -C "$lab/remote.git" rev-parse refs/heads/main
+acdf0e33e382709b23a163c91d775c588a224a66
+$ cp practice/m11/pre-receive "$lab/remote.git/hooks/pre-receive"; chmod +x …
+-rwxr-xr-x@ $lab/remote.git/hooks/pre-receive
+$ git -C "$lab/work" rev-parse HEAD   # probe
+ae040edbde8bb7c591c586b02f8edffbfca3e213
+$ git -C "$lab/work" push "$lab/remote.git" HEAD:refs/heads/practice/demo
+To $lab/remote.git
+ * [new branch]      HEAD -> practice/demo
+$ echo $?
+0
+$ git -C "$lab/work" push "$lab/remote.git" HEAD:refs/heads/main
+remote: PP03: direct updates to main are disabled in this lab.
+To $lab/remote.git
+ ! [remote rejected] HEAD -> main (pre-receive hook declined)
+error: failed to push some refs to '$lab/remote.git'
+$ echo $?
+1
+$ git -C "$lab/remote.git" log -1 --oneline main
+acdf0e3 baseline
+$ git -C "$lab/remote.git" log -1 --oneline practice/demo
+ae040ed probe
+$ git -C "$lab/remote.git" rev-parse main practice/demo
+acdf0e33e382709b23a163c91d775c588a224a66
+ae040edbde8bb7c591c586b02f8edffbfca3e213
