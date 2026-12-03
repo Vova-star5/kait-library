@@ -41,7 +41,7 @@ switch ($page) {
         $errors = [];
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $v = new Validator($_POST);
-            $v->required('full_name')->required('email')->required('password')->minLength('password', 6);
+            $v->required('full_name')->required('email')->email('email')->required('password')->minLength('password', 6);
             if ($v->fails()) {
                 $errors = $v->errors();
             } else {
