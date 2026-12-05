@@ -15,7 +15,7 @@
 | М09 | Самопроверка ревью, Issue #10 для пограничного случая | [Ревью](../m09/review.md), [Issue #10](https://github.com/Vova-star5/kait-library/issues/10) |
 | М10 | Исправление подсветки, повторная проверка R1 | [Журнал правок](../m10/fix-log.md), [вывод](../m10/test-after.txt) |
 | М11 | Серверный email-валидатор, CI и контроль доступа | [Протокол CI](../m11/ci.md) |
-| М12 | Инспекция возврата, I01 и I02, повторный контроль | [Журнал](https://github.com/Vova-star5/kait-library/blob/practice/m12/practice/m12/defects.md), [контроль](https://github.com/Vova-star5/kait-library/blob/practice/m12/practice/m12/control.md) |
+| М12 | Инспекция возврата, I01 и I02, подтверждение I02 на MySQL | [Журнал](https://github.com/Vova-star5/kait-library/blob/practice/m12/practice/m12/defects.md), [контроль](https://github.com/Vova-star5/kait-library/blob/practice/m12/practice/m12/control.md) |
 | М13 | Два браузера, серверный контракт и проверка хука | [Браузеры](client-validation.md), [хук](hook-check.md), [итоговый отчёт](ISPO332_Ivannikov_M13.docx) |
 
 ## Сценарий на зачёте
