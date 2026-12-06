@@ -28,7 +28,7 @@
 | 9 | Code review | 24.11–26.11 | [x] | [#11](https://github.com/Vova-star5/kait-library/pull/11) |
 | 10 | Исправление ошибок, производительность, безопасность | 26.11–30.11 | [x] | [#12](https://github.com/Vova-star5/kait-library/pull/12) |
 | 11 | Проверка на стороне сервера, доступ к репозиторию | 30.11–01.12 | [x] | [#13](https://github.com/Vova-star5/kait-library/pull/13) |
-| 12 | Планирование инспектирования кода | 02.12–03.12 | [ ] | |
-| 13 | Проверка на стороне клиента, итог | 04.12–07.12 | [ ] | |
+| 12 | Планирование инспектирования кода | 02.12–03.12 | [x] | [#15](https://github.com/Vova-star5/kait-library/pull/15) |
+| 13 | [Клиентские проверки и итоговая сдача](m13/final-index.md) | 04.12–07.12 | [x] | [#16](https://github.com/Vova-star5/kait-library/pull/16) |
 
 В каждой папке `mNN/` в конце модуля должен лежать отчёт `ISPO332_Familiya_MNN.docx`.

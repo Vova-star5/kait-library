@@ -15,7 +15,7 @@
 | М09 | Самопроверка ревью, Issue #10 для пограничного случая | [Ревью](../m09/review.md), [Issue #10](https://github.com/Vova-star5/kait-library/issues/10) |
 | М10 | Исправление подсветки, повторная проверка R1 | [Журнал правок](../m10/fix-log.md), [вывод](../m10/test-after.txt) |
 | М11 | Серверный email-валидатор, CI и контроль доступа | [Протокол CI](../m11/ci.md) |
-| М12 | Инспекция возврата, I01 и I02, подтверждение I02 на MySQL | [Журнал](https://github.com/Vova-star5/kait-library/blob/practice/m12/practice/m12/defects.md), [контроль](https://github.com/Vova-star5/kait-library/blob/practice/m12/practice/m12/control.md) |
+| М12 | Инспекция возврата, I01 и I02, подтверждение I02 на MySQL | [Журнал](https://github.com/Vova-star5/kait-library/blob/practice/m12/practice/m12/defects.md), [до исправления](https://github.com/Vova-star5/kait-library/blob/f21b125ca66da8aea0216df280053ad3e681dc7d/practice/m12/return-test-before.txt), [после исправления](https://github.com/Vova-star5/kait-library/blob/f21b125ca66da8aea0216df280053ad3e681dc7d/practice/m12/return-test-after.txt) |
 | М13 | Два браузера, серверный контракт и проверка хука | [Браузеры](client-validation.md), [хук](hook-check.md), [итоговый отчёт](ISPO332_Ivannikov_M13.docx) |
 
 ## Сценарий на зачёте
@@ -24,4 +24,6 @@
 
 Для М13 показать V02 в двух браузерах и отказ хука при ошибке только в индексе. На стенде V02 блокировался браузерами, прямой POST отклонён валидатором. Первый пробный коммит отклонён с кодом 1, после обновления индекса коммит успешен.
 
-Индивидуальное задание и дневник сверяются с выданным бланком по фактическим датам. Бланк и подписи руководителя в опубликованный комплект не включены.
+## Проверка комплекта ПП.03
+
+В истории PR и основной ветки по каждой папке `practice/m01`–`practice/m13` есть не менее трёх коммитов. Индивидуальное задание и дневник ожидают сверки с бланком и передачи руководителю.
