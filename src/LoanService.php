@@ -201,11 +201,25 @@ class LoanService
 
         $fine = self::lateFine($loan['due_at'], $loan['category']);
 
-        Database::execute(
-            'UPDATE loans SET returned_at = ?, fine = ? WHERE id = ?',
-            [date('Y-m-d'), $fine, $loanId]
-        );
-        Database::execute("UPDATE copies SET status = 'available' WHERE id = ?", [$loan['copy_id']]);
+        // Возврат выполняется целиком или не выполняется: обе записи в одной транзакции.
+        // Выдача закрывается, только если её не закрыли параллельно (повторный возврат).
+        $pdo = Database::get();
+        $pdo->beginTransaction();
+        try {
+            $closed = Database::execute(
+                'UPDATE loans SET returned_at = ?, fine = ? WHERE id = ? AND returned_at IS NULL',
+                [date('Y-m-d'), $fine, $loanId]
+            );
+            if ($closed === 0) {
+                $pdo->rollBack();
+                return ['ok' => false, 'message' => 'Книга уже возвращена'];
+            }
+            Database::execute("UPDATE copies SET status = 'available' WHERE id = ?", [$loan['copy_id']]);
+            $pdo->commit();
+        } catch (Exception $ex) {
+            $pdo->rollBack();
+            throw $ex;
+        }
 
         $message = 'Книга принята';
         if ($fine > 0) {
